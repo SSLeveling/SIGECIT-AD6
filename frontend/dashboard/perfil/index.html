@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIGECIT | Mi perfil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="perfil.css" />
+
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <script src="../seguridad-sesion.js"></script>
+    <script src="perfil.js" defer></script>
+  </head>
+
+  <body>
+    <div id="cargando" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Cargando perfil...</p>
+    </div>
+
+    <div id="dashboard" class="dashboard perfil-dashboard" hidden>
+      <main class="main-content perfil-main">
+        <header class="topbar">
+          <div>
+            <h1>Mi perfil</h1>
+            <p>
+              Consulta tu información y administra la seguridad de tu cuenta.
+            </p>
+          </div>
+          <div class="user-badge">
+            <i data-lucide="circle-user-round"></i>
+            <span>Cuenta personal</span>
+          </div>
+        </header>
+
+        <section class="perfil-card">
+          <div class="perfil-encabezado">
+            <div class="perfil-avatar"><i data-lucide="user-round"></i></div>
+            <div>
+              <h2 id="perfilNombre">—</h2>
+              <span id="perfilRol" class="perfil-rol">—</span>
+            </div>
+          </div>
+
+          <div class="perfil-datos">
+            <div>
+              <span>Correo electrónico</span>
+              <strong id="perfilCorreo">—</strong>
+            </div>
+            <div>
+              <span>Estado de la cuenta</span>
+              <strong id="perfilEstado">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="perfil-card">
+          <h2>Seguridad de la cuenta</h2>
+          <p class="descripcion">Gestiona tus credenciales de acceso.</p>
+
+          <div class="perfil-opciones">
+            <div class="perfil-opcion">
+              <i data-lucide="lock-keyhole"></i>
+              <div>
+                <strong>Cambiar contraseña</strong>
+                <p>Verifica tu contraseña actual antes de establecer otra.</p>
+              </div>
+              <button id="abrirContrasena" class="btn-primary" type="button">
+                Cambiar
+              </button>
+            </div>
+
+            <div class="perfil-opcion">
+              <i data-lucide="mail-check"></i>
+              <div>
+                <strong>Cambiar correo electrónico</strong>
+                <p>Requiere verificar el correo actual y el nuevo.</p>
+              </div>
+              <button id="abrirCorreo" class="btn-secondary" type="button">
+                Cambiar
+              </button>
+            </div>
+          </div>
+
+          <p id="mensajePerfil" class="perfil-mensaje" role="status"></p>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalContrasena" class="perfil-overlay" hidden>
+      <div
+        class="perfil-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloContrasena"
+      >
+        <div class="perfil-modal-header">
+          <div>
+            <h2 id="tituloContrasena">Cambiar contraseña</h2>
+            <p>Completa los datos para actualizar tu acceso.</p>
+          </div>
+
+          <button
+            type="button"
+            id="cerrarContrasena"
+            class="cerrar-modal"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioContrasena">
+          <label for="contrasenaActual">Contraseña actual</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="contrasenaActual"
+              autocomplete="current-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="contrasenaActual"
+              aria-label="Mostrar contraseña actual"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+
+          <label for="contrasenaNueva">Nueva contraseña</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="contrasenaNueva"
+              autocomplete="new-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="contrasenaNueva"
+              aria-label="Mostrar nueva contraseña"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+
+          <label for="confirmarContrasena"> Confirmar nueva contraseña </label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="confirmarContrasena"
+              autocomplete="new-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmarContrasena"
+              aria-label="Mostrar confirmación"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+
+          <small>
+            La nueva contraseña debe incluir al menos 8 caracteres, una
+            mayúscula, una minúscula, un número y un símbolo.
+          </small>
+
+          <p id="mensajeContrasena" class="perfil-mensaje" role="status"></p>
+
+          <div class="perfil-acciones">
+            <button type="button" id="cancelarContrasena" class="btn-secondary">
+              Cancelar
+            </button>
+
+            <button type="submit" id="guardarContrasena" class="btn-primary">
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modalCorreo" class="perfil-overlay" hidden>
+      <div
+        class="perfil-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloCorreo"
+      >
+        <div class="perfil-modal-header">
+          <div>
+            <h2 id="tituloCorreo">Cambiar correo electrónico</h2>
+            <p>Protegemos tu cuenta mediante doble verificación.</p>
+          </div>
+          <button
+            type="button"
+            id="cerrarCorreo"
+            class="cerrar-modal"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div id="pasoCorreoActual">
+          <p>Enviaremos un código al correo registrado:</p>
+          <strong id="correoActualTexto">—</strong>
+          <button
+            type="button"
+            id="solicitarCodigoActual"
+            class="btn-primary boton-paso"
+          >
+            Enviar código
+          </button>
+
+          <form id="formularioCodigoActual" hidden>
+            <label for="codigoActual">Código recibido</label>
+            <input
+              id="codigoActual"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              autocomplete="one-time-code"
+              required
+            />
+            <button type="submit" class="btn-primary boton-paso">
+              Verificar correo actual
+            </button>
+          </form>
+        </div>
+
+        <div id="pasoCorreoNuevo" hidden>
+          <form id="formularioCorreoNuevo">
+            <label for="correoNuevo">Nuevo correo electrónico</label>
+            <input id="correoNuevo" type="email" maxlength="150" required />
+            <button type="submit" class="btn-primary boton-paso">
+              Enviar código al nuevo correo
+            </button>
+          </form>
+        </div>
+
+        <div id="pasoCodigoNuevo" hidden>
+          <form id="formularioCodigoNuevo">
+            <label for="codigoNuevo">Código recibido en el correo nuevo</label>
+            <input
+              id="codigoNuevo"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              autocomplete="one-time-code"
+              required
+            />
+            <button type="submit" class="btn-primary boton-paso">
+              Confirmar cambio de correo
+            </button>
+          </form>
+        </div>
+
+        <p id="mensajeCorreo" class="perfil-mensaje" role="status"></p>
+
+        <div class="perfil-acciones">
+          <button type="button" id="cancelarCorreo" class="btn-secondary">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

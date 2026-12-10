@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Gestión de Clientes</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos Lucide -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos del dashboard y clientes -->
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="clientes.css" />
+    <script src="../seguridad-sesion.js"></script>
+    <script src="clientes.js" defer></script>
+    <style>
+      /* Cuando Clientes se muestra dentro del dashboard */
+
+      /* Mostrar Clientes dentro del dashboard solo cuando esté listo */
+      body.modo-integrado .dashboard:not([hidden]) {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0;
+      }
+
+      /* Respetar el atributo hidden mientras se cargan los datos */
+      body.modo-integrado .dashboard[hidden] {
+        display: none !important;
+      }
+
+      body.modo-integrado .sidebar {
+        display: none !important;
+      }
+
+      body.modo-integrado .main-content {
+        margin: 0 !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        min-height: 100vh;
+      }
+
+      body.modo-integrado .loading-screen {
+        display: none !important;
+      }
+
+      body.modo-integrado .dashboard-footer {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- CARGANDO SESIÓN -->
+    <div id="cargando" class="loading-screen" aria-label="Cargando clientes">
+      <div class="spinner"></div>
+      <p>Cargando clientes...</p>
+    </div>
+
+    <!-- CONTENIDO PROTEGIDO POR JAVASCRIPT -->
+    <div class="dashboard" id="dashboard" hidden>
+      <!-- MENÚ LATERAL -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img src="../../assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+
+          <div>
+            <h2>SIGECIT</h2>
+            <span>Gestión de citas</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Menú principal">
+          <a href="../index.html" class="menu-item">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Inicio</span>
+          </a>
+
+          <a href="index.html" class="menu-item active">
+            <i data-lucide="users"></i>
+            <span>Clientes</span>
+          </a>
+
+          <a href="#citas" class="menu-item modulo-pendiente">
+            <i data-lucide="calendar-days"></i>
+            <span>Citas</span>
+          </a>
+
+          <a href="#turnos" class="menu-item modulo-pendiente">
+            <i data-lucide="clock-3"></i>
+            <span>Turnos</span>
+          </a>
+
+          <a
+            href="#usuarios"
+            class="menu-item modulo-pendiente solo-admin"
+            hidden
+          >
+            <i data-lucide="user-cog"></i>
+            <span>Usuarios</span>
+          </a>
+
+          <a
+            href="#reportes"
+            class="menu-item modulo-pendiente solo-admin"
+            hidden
+          >
+            <i data-lucide="chart-column"></i>
+            <span>Reportes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-user">
+            <i data-lucide="circle-user-round"></i>
+
+            <div>
+              <strong id="nombreSidebar">Usuario</strong>
+              <span id="rolSidebar">Cargando...</span>
+            </div>
+          </div>
+
+          <button type="button" id="cerrarSesion" class="logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Gestión de Clientes</h1>
+            <p>Administra los clientes registrados en SIGECIT.</p>
+          </div>
+
+          <div class="user-badge">
+            <i data-lucide="users-round"></i>
+            <span>Módulo de Clientes</span>
+          </div>
+        </header>
+
+        <!-- ENCABEZADO DEL MÓDULO -->
+        <section class="clientes-header">
+          <div>
+            <h2>Clientes registrados</h2>
+            <p>
+              Consulta, registra y administra la información de tus clientes.
+            </p>
+          </div>
+
+          <button type="button" id="nuevoCliente" class="btn-primary">
+            <i data-lucide="plus"></i>
+            <span>Nuevo cliente</span>
+          </button>
+        </section>
+
+        <!-- BUSCADOR -->
+
+        <section class="clientes-toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              id="buscarCliente"
+              placeholder="Buscar por nombre, apellido, cédula, correo o teléfono..."
+              maxlength="100"
+            />
+          </div>
+
+          <div class="filtros-modulo">
+            <select id="filtrarEstadoCliente">
+              <option value="">Todos los estados</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Inactivos</option>
+            </select>
+
+            <select id="ordenarClientes">
+              <option value="asc">ID: menor a mayor</option>
+              <option value="desc">ID: mayor a menor</option>
+            </select>
+          </div>
+
+          <div class="paginacion-modulo">
+            <span id="infoPaginaClientes"></span>
+
+            <div class="paginacion-controles">
+              <button
+                type="button"
+                id="anteriorClientes"
+                aria-label="Página anterior"
+              >
+                &#8249;
+              </button>
+
+              <span id="paginaClientes"></span>
+
+              <button
+                type="button"
+                id="siguienteClientes"
+                aria-label="Página siguiente"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABLA DE CLIENTES -->
+        <section class="clientes-table-card">
+          <div class="table-responsive">
+            <table class="clientes-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Cédula</th>
+                  <th>Correo</th>
+                  <th>Teléfono</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaClientes">
+                <tr>
+                  <td colspan="6" class="empty-table">
+                    Cargando información...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p
+          id="mensajeClientes"
+          class="clientes-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <footer class="dashboard-footer">
+          © 2026 SIGECIT · SSLeveling Team
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL PARA REGISTRAR Y EDITAR -->
+    <div id="modalCliente" class="modal-overlay" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModal"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="tituloModal">Registrar cliente</h2>
+            <p>Completa los datos del cliente.</p>
+          </div>
+
+          <button
+            type="button"
+            id="cerrarModal"
+            class="modal-close"
+            aria-label="Cerrar formulario"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioCliente">
+          <div class="form-grid">
+            <!-- NOMBRE -->
+            <div class="form-field">
+              <label for="nombreCliente">Nombre</label>
+              <input
+                type="text"
+                id="nombreCliente"
+                maxlength="50"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <!-- APELLIDO -->
+            <div class="form-field">
+              <label for="apellidoCliente">Apellido</label>
+              <input
+                type="text"
+                id="apellidoCliente"
+                maxlength="50"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+
+            <!-- CÉDULA -->
+            <div class="form-field">
+              <label for="cedulaCliente">Cédula</label>
+              <input
+                type="text"
+                id="cedulaCliente"
+                maxlength="10"
+                minlength="10"
+                inputmode="numeric"
+                placeholder="10 dígitos"
+                required
+              />
+            </div>
+
+            <!-- TELÉFONO -->
+            <div class="form-field">
+              <label for="telefonoCliente">Celular</label>
+              <input
+                type="tel"
+                id="telefonoCliente"
+                maxlength="10"
+                placeholder="09XXXXXXXX"
+                required
+              />
+            </div>
+
+            <!-- CORREO -->
+            <div class="form-field full-width">
+              <label for="correoCliente"> Correo electrónico </label>
+              <input
+                type="email"
+                id="correoCliente"
+                maxlength="150"
+                autocomplete="email"
+                placeholder="cliente@ejemplo.com"
+                required
+              />
+            </div>
+
+            <!-- DIRECCIÓN -->
+            <div class="form-field full-width">
+              <label for="direccionCliente">Dirección</label>
+              <input
+                type="text"
+                id="direccionCliente"
+                maxlength="200"
+                placeholder="Dirección del cliente"
+                required
+              />
+            </div>
+          </div>
+
+          <p
+            id="mensajeFormulario"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelarCliente" class="btn-secondary">
+              Cancelar
+            </button>
+
+            <button type="submit" id="guardarCliente" class="btn-primary">
+              <i data-lucide="save"></i>
+              <span>Guardar cliente</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="modalConfirmacionCliente" class="modal-overlay" hidden>
+      <div class="modal-card modal-confirmacion">
+        <div class="modal-header">
+          <div>
+            <h2>Confirmar acción</h2>
+            <p id="textoConfirmacionCliente">
+              ¿Deseas continuar con esta acción?
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="modal-close"
+            id="cerrarConfirmacionCliente"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            id="cancelarConfirmacionCliente"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="button"
+            class="btn-primary"
+            id="aceptarConfirmacionCliente"
+          >
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

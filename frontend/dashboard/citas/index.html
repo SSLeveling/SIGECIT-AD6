@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Gestión de Citas</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="citas.css" />
+    <script src="../seguridad-sesion.js"></script>
+    <!-- JavaScript -->
+    <script src="citas.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Indicador inicial -->
+    <div id="cargando" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Cargando citas...</p>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="dashboard citas-dashboard" id="dashboard" hidden>
+      <main class="main-content citas-main">
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+          <div>
+            <h1>Gestión de Citas</h1>
+            <p>Administra las citas programadas en SIGECIT.</p>
+          </div>
+
+          <div class="user-badge">
+            <i data-lucide="calendar-check"></i>
+            <span>Módulo de Citas</span>
+          </div>
+        </header>
+
+        <!-- ENCABEZADO DEL MÓDULO -->
+        <section class="citas-header">
+          <div>
+            <h2>Citas registradas</h2>
+            <p>Consulta y programa las citas de tus clientes.</p>
+          </div>
+
+          <button type="button" id="nuevaCita" class="btn-primary">
+            <i data-lucide="calendar-plus"></i>
+            <span>Nueva cita</span>
+          </button>
+        </section>
+
+        <!-- BUSCADOR -->
+
+        <section class="citas-toolbar">
+          <div class="citas-search">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              id="buscarCita"
+              placeholder="Buscar cliente, motivo, fecha o responsable..."
+              maxlength="100"
+            />
+          </div>
+
+          <div class="filtros-modulo">
+            <select id="filtrarEstadoCita">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="atrasada">Atrasada</option>
+              <option value="completada">Completada</option>
+              <option value="cancelada">Cancelada</option>
+              <option value="no_asistio">No asistió</option>
+            </select>
+
+            <select id="ordenarCitas">
+              <option value="asc">ID: menor a mayor</option>
+              <option value="desc">ID: mayor a menor</option>
+            </select>
+          </div>
+
+          <div class="paginacion-modulo">
+            <span id="infoPaginaCitas"></span>
+
+            <div class="paginacion-controles">
+              <button
+                type="button"
+                id="anteriorCitas"
+                aria-label="Página anterior"
+              >
+                &#8249;
+              </button>
+
+              <span id="paginaCitas"></span>
+
+              <button
+                type="button"
+                id="siguienteCitas"
+                aria-label="Página siguiente"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABLA -->
+        <section class="citas-table-card">
+          <div class="table-responsive">
+            <table class="citas-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Responsable</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Motivo</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaCitas">
+                <tr>
+                  <td colspan="7" class="empty-table">Cargando citas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p
+          id="mensajeCitas"
+          class="citas-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </main>
+    </div>
+
+    <!-- MODAL NUEVA CITA -->
+    <div id="modalCita" class="modal-overlay" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalCita"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="tituloModalCita">Registrar cita</h2>
+            <p>Completa los datos de la cita.</p>
+          </div>
+
+          <button
+            type="button"
+            id="cerrarModalCita"
+            class="modal-close"
+            aria-label="Cerrar formulario"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioCita">
+          <div class="form-grid">
+            <!-- CLIENTE -->
+            <div class="form-field full-width">
+              <label for="clienteCita">Cliente</label>
+              <select id="clienteCita" required>
+                <option value="">Selecciona un cliente</option>
+              </select>
+            </div>
+
+            <!-- RESPONSABLE -->
+            <div class="form-field full-width">
+              <label for="usuarioCita"> Empleado responsable </label>
+
+              <select id="usuarioCita" required>
+                <option value="">Selecciona un responsable</option>
+              </select>
+            </div>
+
+            <!-- FECHA -->
+            <div class="form-field">
+              <label for="fechaCita">Fecha</label>
+              <input type="date" id="fechaCita" required />
+            </div>
+
+            <!-- HORA -->
+            <div class="form-field">
+              <label for="horaCita">Hora</label>
+              <input type="time" id="horaCita" required />
+            </div>
+
+            <!-- MOTIVO -->
+            <div class="form-field full-width">
+              <label for="motivoCita">Motivo</label>
+              <input
+                type="text"
+                id="motivoCita"
+                minlength="5"
+                maxlength="200"
+                placeholder="Motivo de la cita"
+                required
+              />
+            </div>
+
+            <!-- OBSERVACIONES -->
+            <div class="form-field full-width">
+              <label for="observacionesCita"> Observaciones </label>
+
+              <textarea
+                id="observacionesCita"
+                maxlength="500"
+                rows="3"
+                placeholder="Observaciones opcionales"
+              ></textarea>
+            </div>
+          </div>
+
+          <p
+            id="mensajeFormularioCita"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelarCita" class="btn-secondary">
+              Cancelar
+            </button>
+
+            <button type="submit" id="guardarCita" class="btn-primary">
+              <i data-lucide="save"></i>
+              <span>Guardar cita</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================
+     MODAL DETALLES DE CITA
+===================================== -->
+
+    <div id="modalDetallesCita" class="modal-overlay" hidden>
+      <div
+        class="modal-card detalles-cita-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloDetallesCita"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="tituloDetallesCita">Detalles de la cita</h2>
+            <p>Información de la cita registrada en SIGECIT.</p>
+          </div>
+
+          <button
+            type="button"
+            id="cerrarDetallesX"
+            class="modal-close"
+            aria-label="Cerrar detalles"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="detalles-cita-grid">
+          <div class="detalle-campo">
+            <span>Número de cita</span>
+            <strong id="detalleId">—</strong>
+          </div>
+
+          <div class="detalle-campo">
+            <span>Estado</span>
+            <div>
+              <span id="detalleEstado" class="estado-cita">—</span>
+            </div>
+          </div>
+
+          <div class="detalle-campo">
+            <span>Cliente</span>
+            <strong id="detalleCliente">—</strong>
+          </div>
+
+          <div class="detalle-campo">
+            <span>Empleado responsable</span>
+            <strong id="detalleResponsable">—</strong>
+          </div>
+
+          <div class="detalle-campo">
+            <span>Fecha</span>
+            <strong id="detalleFecha">—</strong>
+          </div>
+
+          <div class="detalle-campo">
+            <span>Hora</span>
+            <strong id="detalleHora">—</strong>
+          </div>
+
+          <div class="detalle-campo detalle-ancho">
+            <span>Motivo</span>
+            <strong id="detalleMotivo">—</strong>
+          </div>
+
+          <div class="detalle-campo detalle-ancho">
+            <span>Observaciones</span>
+            <p id="detalleObservaciones">—</p>
+          </div>
+        </div>
+
+        <div class="modal-actions detalles-acciones">
+          <button type="button" id="cerrarDetalles" class="btn-primary">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

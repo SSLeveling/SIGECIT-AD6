@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIGECIT | Gestión de Reportes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="reportes.css" />
+
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"
+      defer
+    ></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"
+      defer
+    ></script>
+    <script src="../seguridad-sesion.js"></script>
+    <script src="reportes.js" defer></script>
+  </head>
+  <body>
+    <div id="cargando" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Cargando reportes...</p>
+    </div>
+
+    <div id="dashboard" class="dashboard reportes-dashboard" hidden>
+      <main class="main-content reportes-main">
+        <header class="topbar">
+          <div>
+            <h1>Reportes e informes</h1>
+            <p>
+              Analiza las citas, turnos y atenciones registradas en SIGECIT.
+            </p>
+          </div>
+          <div class="user-badge">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>Módulo de Reportes</span>
+          </div>
+        </header>
+
+        <section class="reporte-panel">
+          <div class="reporte-panel-encabezado">
+            <div>
+              <h2>Filtros del informe</h2>
+              <p>Selecciona un período, estado y responsable.</p>
+            </div>
+            <button type="button" id="limpiarFiltros" class="btn-secondary">
+              <i data-lucide="rotate-ccw"></i>
+              Limpiar filtros
+            </button>
+          </div>
+
+          <form id="formularioFiltros" class="reporte-filtros">
+            <div class="campo-reporte">
+              <label for="fechaDesde">Fecha desde</label>
+              <input id="fechaDesde" type="date" />
+            </div>
+
+            <div class="campo-reporte">
+              <label for="fechaHasta">Fecha hasta</label>
+              <input id="fechaHasta" type="date" />
+            </div>
+
+            <div class="campo-reporte">
+              <label for="estadoCitaReporte">Estado de cita</label>
+              <select id="estadoCitaReporte">
+                <option value="">Todos los estados</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="completada">Completada</option>
+                <option value="cancelada">Cancelada</option>
+                <option value="no_asistio">No asistió</option>
+              </select>
+            </div>
+
+            <div class="campo-reporte">
+              <label for="empleadoReporte">Empleado responsable</label>
+              <select id="empleadoReporte">
+                <option value="">Todos los empleados</option>
+              </select>
+            </div>
+
+            <button type="submit" id="generarReporte" class="btn-primary">
+              <i data-lucide="search"></i>
+              Generar informe
+            </button>
+          </form>
+
+          <p id="mensajeReportes" role="status"></p>
+        </section>
+
+        <div class="reportes-exportaciones">
+          <span id="periodoAplicado">Todos los registros disponibles</span>
+
+          <div class="reportes-exportacion-botones">
+            <button
+              type="button"
+              id="exportarExcel"
+              class="btn-export excel"
+              disabled
+            >
+              <i data-lucide="file-spreadsheet"></i>
+              Exportar Excel
+            </button>
+            <button
+              type="button"
+              id="exportarPDF"
+              class="btn-export pdf"
+              disabled
+            >
+              <i data-lucide="file-text"></i>
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+        <section class="reportes-graficos">
+          <article class="reporte-grafico">
+            <h2>Evolución de citas por mes</h2>
+            <p>Citas programadas en cada mes del período.</p>
+            <div class="reporte-canvas">
+              <canvas id="graficoCitasMes"></canvas>
+            </div>
+            <p class="sin-datos" id="vacioCitasMes" hidden>
+              Sin datos para los filtros seleccionados.
+            </p>
+          </article>
+
+          <article class="reporte-grafico">
+            <h2>Distribución por estado de cita</h2>
+            <p>
+              Proporción de citas pendientes, completadas, canceladas y no
+              asistidas.
+            </p>
+            <div class="reporte-canvas">
+              <canvas id="graficoEstadosCita"></canvas>
+            </div>
+            <p class="sin-datos" id="vacioEstadosCita" hidden>
+              Sin datos para los filtros seleccionados.
+            </p>
+          </article>
+
+          <article class="reporte-grafico">
+            <h2>Turnos por estado</h2>
+            <p>Turnos esperando, en atención, atendidos y cancelados.</p>
+            <div class="reporte-canvas">
+              <canvas id="graficoEstadosTurno"></canvas>
+            </div>
+            <p class="sin-datos" id="vacioEstadosTurno" hidden>
+              Sin datos para los filtros seleccionados.
+            </p>
+          </article>
+
+          <article class="reporte-grafico">
+            <h2>Atenciones por empleado</h2>
+            <p>Total de turnos finalizados como atendidos.</p>
+            <div class="reporte-canvas">
+              <canvas id="graficoDesempeno"></canvas>
+            </div>
+            <p class="sin-datos" id="vacioDesempeno" hidden>
+              Sin datos para los filtros seleccionados.
+            </p>
+          </article>
+        </section>
+
+        <section class="reporte-tabla-card">
+          <div class="reporte-tabla-encabezado">
+            <div>
+              <h2>Rendimiento por empleado</h2>
+              <p>Comparación de turnos asignados y atendidos.</p>
+            </div>
+          </div>
+
+          <div class="reporte-tabla-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Empleado</th>
+                  <th>Turnos</th>
+                  <th>Atendidos</th>
+                  <th>Porcentaje de atención</th>
+                </tr>
+              </thead>
+              <tbody id="tablaDesempeno">
+                <tr>
+                  <td colspan="4" class="reporte-vacio">
+                    Cargando información...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="reporte-panel reporte-detallado">
+          <div class="reporte-panel-encabezado">
+            <div>
+              <h2>Informes individuales</h2>
+              <p>
+                Consulta y exporta los registros de cada módulo de forma
+                independiente.
+              </p>
+            </div>
+            <i data-lucide="files"></i>
+          </div>
+
+          <form id="formularioDetalle" class="reporte-filtros">
+            <div class="campo-reporte">
+              <label for="tipoDetalle">Tipo de informe</label>
+              <select id="tipoDetalle">
+                <option value="clientes">Clientes</option>
+                <option value="citas">Citas</option>
+                <option value="turnos">Turnos</option>
+                <option value="usuarios">Usuarios</option>
+              </select>
+            </div>
+
+            <div class="campo-reporte">
+              <label for="desdeDetalle">Fecha desde</label>
+              <input type="date" id="desdeDetalle" />
+            </div>
+
+            <div class="campo-reporte">
+              <label for="hastaDetalle">Fecha hasta</label>
+              <input type="date" id="hastaDetalle" />
+            </div>
+
+            <div class="campo-reporte">
+              <label for="estadoDetalle">Estado</label>
+              <select id="estadoDetalle">
+                <option value="">Todos los estados</option>
+              </select>
+            </div>
+
+            <div class="campo-reporte" id="campoEmpleadoDetalle" hidden>
+              <label for="empleadoDetalle">Responsable</label>
+              <select id="empleadoDetalle">
+                <option value="">Todos los empleados</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="limpiarFiltrosDetalle"
+              class="btn-secondary"
+            >
+              <i data-lucide="rotate-ccw"></i>
+              Limpiar filtros
+            </button>
+
+            <button type="submit" id="consultarDetalle" class="btn-primary">
+              <i data-lucide="search"></i>
+              Consultar registros
+            </button>
+          </form>
+
+          <div class="detalle-resultados">
+            <div>
+              <h3 id="tituloDetalle">Informe de Clientes</h3>
+              <p id="totalDetalle">
+                Selecciona los filtros y consulta los registros.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="descargarDetallePDF"
+              class="btn-export pdf"
+              disabled
+            >
+              <i data-lucide="file-text"></i>
+              Exportar PDF
+            </button>
+          </div>
+
+          <div class="reporte-tabla-scroll">
+            <table class="tabla-detalle">
+              <thead id="cabeceraDetalle"></thead>
+              <tbody id="cuerpoDetalle">
+                <tr>
+                  <td class="reporte-vacio">
+                    Consulta los registros para visualizar el informe.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p id="mensajeDetalle" role="status"></p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 SIGECIT · SSLeveling Team
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

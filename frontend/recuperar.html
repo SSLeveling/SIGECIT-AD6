@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Recuperar contraseña</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="recuperar.css" />
+
+    <!-- JavaScript -->
+    <script src="recuperar.js" defer></script>
+  </head>
+
+  <body>
+    <main class="login-page">
+      <!-- PANEL IZQUIERDO -->
+      <section class="login-brand">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <img src="assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          </div>
+          <span>SIGECIT</span>
+        </div>
+
+        <div class="brand-content">
+          <div class="brand-badge">
+            <i data-lucide="shield-check"></i>
+            Recuperación segura
+          </div>
+
+          <h1>
+            Recupera tu acceso.
+            <span>Continúa gestionando.</span>
+          </h1>
+
+          <p>
+            Te ayudamos a recuperar el acceso a tu cuenta de manera sencilla y
+            segura mediante tu correo electrónico.
+          </p>
+
+          <div class="brand-features">
+            <div class="feature">
+              <i data-lucide="mail-check"></i>
+              <span>Verificación por correo</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="key-round"></i>
+              <span>Recuperación segura</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decoración animada -->
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="brand-footer">
+          © 2026 SIGECIT. Todos los derechos reservados.
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <section class="login-form-section recuperar-page">
+        <div class="login-card">
+          <div class="welcome-badge">
+            <span class="status-dot"></span>
+            Recuperación de cuenta
+          </div>
+
+          <div class="recovery-icon">
+            <i data-lucide="lock-keyhole"></i>
+          </div>
+
+          <h2>¿Olvidaste tu contraseña?</h2>
+
+          <p class="form-description">
+            No te preocupes. Ingresa tu correo electrónico y te enviaremos un
+            código de verificación para recuperar tu cuenta.
+          </p>
+
+          <form id="recuperarForm">
+            <div class="form-group">
+              <label for="correoRecuperacion"> Correo electrónico </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="mail"></i>
+
+                <input
+                  type="email"
+                  id="correoRecuperacion"
+                  name="correo"
+                  placeholder="usuario@ejemplo.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+              <span>Enviar código de verificación</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <p
+              id="mensajeRecuperacion"
+              class="login-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <div class="register-section">
+            <a href="index.html" class="register-link">
+              <i data-lucide="arrow-left"></i>
+              Volver al inicio de sesión
+            </a>
+          </div>
+        </div>
+
+        <div class="login-footer">
+          <p class="footer-copyright">SSLeveling Team</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+/* =========================================
+   SIGECIT - RECUPERAR CONTRASEÑA
+   ========================================= */
+
+.recuperar-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 30px;
+  gap: 20px;
+}
+
+.recuperar-page .login-card {
+  max-width: 430px;
+}
+
+.recuperar-page .welcome-badge {
+  margin-bottom: 24px;
+}
+
+/* ICONO PRINCIPAL */
+
+.recovery-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 25px;
+
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+
+  border: 1px solid #93c5fd;
+  border-radius: 20px;
+
+  color: #2563eb;
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+
+  animation: recoveryFloat 4s ease-in-out infinite;
+}
+
+.recovery-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* TÍTULO */
+
+.recuperar-page .login-card h2 {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+/* DESCRIPCIÓN */
+
+.recuperar-page .form-description {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* CAMPOS */
+
+.recuperar-page .form-group {
+  margin-bottom: 22px;
+}
+
+.recuperar-page .input-wrapper input {
+  height: 55px;
+}
+
+/* BOTÓN */
+
+.recuperar-page .btn-login {
+  height: 55px;
+  margin-top: 10px;
+}
+
+/* VOLVER AL LOGIN */
+
+.recuperar-page .register-section {
+  margin-top: 22px;
+}
+
+.recuperar-page .register-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-left: 0;
+}
+
+.recuperar-page .register-link svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.3s ease;
+}
+
+.recuperar-page .register-link:hover svg {
+  transform: translateX(-5px);
+}
+
+/* PIE DE PÁGINA */
+
+.recuperar-page .login-footer {
+  position: static;
+  margin-top: 15px;
+}
+
+/* ANIMACIÓN DEL CANDADO */
+
+@keyframes recoveryFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* =========================================
+   AJUSTE PARA COMPUTADORAS
+   ========================================= */
+
+@media (min-width: 769px) {
+  .login-page:has(.recuperar-page) {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .recuperar-page.login-form-section {
+    height: 100vh;
+    min-height: 0;
+    padding: 25px 30px;
+    gap: 15px;
+  }
+
+  .recuperar-page .welcome-badge {
+    margin-bottom: 15px;
+  }
+
+  .recuperar-page .recovery-icon {
+    margin-bottom: 18px;
+  }
+
+  .recuperar-page .form-description {
+    margin-bottom: 22px;
+  }
+}
+
+/* =========================================
+   DISEÑO PARA CELULARES
+   ========================================= */
+
+@media (max-width: 768px) {
+  .recuperar-page.login-form-section {
+    height: auto;
+    min-height: 0;
+    padding: 45px 25px;
+  }
+
+  .recuperar-page .login-card h2 {
+    font-size: 27px;
+  }
+
+  .recuperar-page .form-description {
+    font-size: 13px;
+  }
+}
+
+/* VENTANAS DE POCA ALTURA */
+
+@media (max-height: 620px) and (min-width: 769px) {
+  .login-page:has(.recuperar-page) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .recuperar-page.login-form-section {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .recovery-icon {
+    animation: none;
+  }
+
+  .recuperar-page .register-link svg {
+    transition: none;
+  }
+}

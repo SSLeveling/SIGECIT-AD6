@@ -1,0 +1,191 @@
+/* SIGECIT - NUEVA CONTRASEÑA */
+
+.nueva-page .login-card {
+  max-width: 430px;
+}
+
+.nueva-page .login-card h2 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.nueva-page .form-description {
+  margin-bottom: 20px;
+}
+
+.nueva-page .form-group {
+  margin-bottom: 15px;
+}
+
+.nueva-page .input-wrapper input {
+  height: 50px;
+}
+
+.nueva-page .btn-login {
+  height: 50px;
+}
+
+.nueva-page .register-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nueva-page .register-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Ajuste en escritorio */
+
+@media (min-width: 769px) and (min-height: 650px) {
+  .login-page:has(.nueva-page) {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .nueva-page.login-form-section {
+    height: 100vh;
+    min-height: 0;
+    padding: 18px 30px;
+    gap: 10px;
+  }
+
+  .nueva-page .welcome-badge {
+    margin-bottom: 10px;
+  }
+
+  .nueva-page .recovery-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 12px;
+  }
+
+  .nueva-page .form-description {
+    margin-bottom: 15px;
+  }
+
+  .nueva-page .register-section {
+    margin-top: 12px;
+  }
+
+  .nueva-page .login-message:empty {
+    display: none;
+  }
+}
+
+/* Ventanas pequeñas */
+
+@media (min-width: 769px) and (max-height: 649px) {
+  .login-page:has(.nueva-page) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .nueva-page.login-form-section {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* =====================================
+   NUEVA CONTRASEÑA - AJUSTE DE ALTURA
+   ===================================== */
+
+@media (min-width: 769px) and (min-height: 700px) {
+  .login-page:has(.nueva-page) {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .login-page:has(.nueva-page) .login-brand {
+    height: 100vh;
+    min-height: 0;
+    padding: 20px 45px;
+  }
+
+  .nueva-page.login-form-section {
+    height: 100vh;
+    min-height: 0;
+    padding: 12px 25px;
+    gap: 6px;
+  }
+
+  .nueva-page .login-card {
+    flex-shrink: 0;
+  }
+
+  .nueva-page .welcome-badge {
+    margin-bottom: 7px;
+  }
+
+  .nueva-page .recovery-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 9px;
+  }
+
+  .nueva-page h2 {
+    font-size: 27px;
+    margin-bottom: 7px;
+  }
+
+  .nueva-page .form-description {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .nueva-page .form-group {
+    margin-bottom: 10px;
+  }
+
+  .nueva-page .form-group label {
+    margin-bottom: 5px;
+  }
+
+  .nueva-page .input-wrapper input {
+    height: 44px;
+  }
+
+  .nueva-page .btn-login {
+    height: 45px;
+    margin-top: 7px;
+  }
+
+  .nueva-page .register-section {
+    margin-top: 9px;
+  }
+
+  .nueva-page .login-message:empty {
+    display: none;
+  }
+
+  .nueva-page .login-footer {
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 699px) {
+  .login-page:has(.nueva-page),
+  .nueva-page.login-form-section {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* MENSAJE DE RECUPERACIÓN EXITOSA */
+
+.nueva-page #mensajeNueva {
+  text-align: center;
+  line-height: 1.7;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.nueva-page .form-group[hidden],
+.nueva-page .btn-login[hidden] {
+  display: none !important;
+}

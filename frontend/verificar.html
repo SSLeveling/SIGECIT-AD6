@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Verificar código</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="recuperar.css" />
+    <link rel="stylesheet" href="verificar.css" />
+
+    <!-- JavaScript -->
+    <script src="verificar.js" defer></script>
+  </head>
+
+  <body>
+    <main class="login-page">
+      <!-- PANEL IZQUIERDO -->
+      <section class="login-brand">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <img src="assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          </div>
+          <span>SIGECIT</span>
+        </div>
+
+        <div class="brand-content">
+          <div class="brand-badge">
+            <i data-lucide="shield-check"></i>
+            Verificación de identidad
+          </div>
+
+          <h1>
+            Tu seguridad.
+            <span>Nuestra prioridad.</span>
+          </h1>
+
+          <p>
+            Protegemos tu cuenta mediante un código de verificación temporal.
+            Solo tú podrás autorizar el cambio de contraseña.
+          </p>
+
+          <div class="brand-features">
+            <div class="feature">
+              <i data-lucide="mail-check"></i>
+              <span>Verificación por correo</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="shield-check"></i>
+              <span>Protección de cuenta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decoración -->
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="brand-footer">
+          © 2026 SIGECIT. Todos los derechos reservados.
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <section class="login-form-section recuperar-page verificar-page">
+        <div class="login-card">
+          <div class="welcome-badge">
+            <span class="status-dot"></span>
+            Verificación de seguridad
+          </div>
+
+          <div class="recovery-icon">
+            <i data-lucide="mail-check"></i>
+          </div>
+
+          <h2>Verifica tu correo</h2>
+
+          <p class="form-description">
+            Ingresa el código de 6 dígitos que recibirás en tu correo
+            electrónico para continuar con la recuperación.
+          </p>
+
+          <form id="verificarForm">
+            <label for="codigo"> Código de verificación </label>
+
+            <div class="codigo-container">
+              <input
+                type="text"
+                id="codigo"
+                name="codigo"
+                class="codigo-input"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="one-time-code"
+                placeholder="000000"
+                aria-describedby="codigoAyuda"
+                required
+              />
+            </div>
+
+            <p id="codigoAyuda" class="codigo-ayuda">
+              Introduce los 6 números del código.
+            </p>
+
+            <button type="submit" class="btn-login">
+              <span>Verificar código</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <p
+              id="mensajeVerificacion"
+              class="login-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <div class="register-section">
+            <p>
+              ¿No recibiste el código?
+
+              <button
+                type="button"
+                id="reenviarCodigo"
+                class="register-link btn-reenviar"
+                disabled
+              >
+                Reenviar código
+              </button>
+            </p>
+
+            <p
+              id="mensajeReenvio"
+              class="mensaje-reenvio"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <div class="register-section">
+            <a href="index.html" class="register-link">
+              <i data-lucide="arrow-left"></i>
+              Volver al inicio de sesión
+            </a>
+          </div>
+        </div>
+
+        <div class="login-footer">
+          <p class="footer-copyright">SSLeveling Team</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

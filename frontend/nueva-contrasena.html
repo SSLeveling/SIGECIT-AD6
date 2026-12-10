@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Nueva contraseña</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="recuperar.css" />
+    <link rel="stylesheet" href="nueva-contrasena.css" />
+
+    <script src="nueva-contrasena.js" defer></script>
+  </head>
+
+  <body>
+    <main class="login-page">
+      <!-- PANEL IZQUIERDO -->
+      <section class="login-brand">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <img src="assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          </div>
+
+          <span>SIGECIT</span>
+        </div>
+
+        <div class="brand-content">
+          <div class="brand-badge">
+            <i data-lucide="shield-check"></i>
+            Protección de cuenta
+          </div>
+
+          <h1>
+            Un nuevo comienzo.
+            <span>Una cuenta más segura.</span>
+          </h1>
+
+          <p>
+            Establece una nueva contraseña para recuperar el acceso a tu cuenta
+            y continuar gestionando tus citas y turnos.
+          </p>
+
+          <div class="brand-features">
+            <div class="feature">
+              <i data-lucide="shield-check"></i>
+              <span>Seguridad de cuenta</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="key-round"></i>
+              <span>Protección de acceso</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="brand-footer">
+          © 2026 SIGECIT. Todos los derechos reservados.
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <section class="login-form-section recuperar-page nueva-page">
+        <div class="login-card">
+          <div class="welcome-badge">
+            <span class="status-dot"></span>
+            Recuperación de cuenta
+          </div>
+
+          <div class="recovery-icon">
+            <i data-lucide="key-round"></i>
+          </div>
+
+          <h2>Establecer nueva contraseña</h2>
+
+          <p class="form-description">
+            Introduce una contraseña segura y confírmala para continuar.
+          </p>
+
+          <form id="nuevaContrasenaForm">
+            <div class="form-group">
+              <label for="nuevaContrasena"> Nueva contraseña </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="lock-keyhole"></i>
+
+                <input
+                  type="password"
+                  id="nuevaContrasena"
+                  placeholder="Mínimo 8 caracteres"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="nuevaContrasena"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmarNueva"> Confirmar contraseña </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="shield-check"></i>
+
+                <input
+                  type="password"
+                  id="confirmarNueva"
+                  placeholder="Repite tu contraseña"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="confirmarNueva"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+              <span>Actualizar contraseña</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <p
+              id="mensajeNueva"
+              class="login-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <div class="register-section">
+            <a href="index.html" class="register-link">
+              <i data-lucide="arrow-left"></i>
+              Volver al inicio de sesión
+            </a>
+          </div>
+        </div>
+
+        <div class="login-footer">
+          <p class="footer-copyright">SSLeveling Team</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

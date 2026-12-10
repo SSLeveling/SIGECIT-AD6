@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f5f8fd;
+}
+
+.perfil-dashboard,
+.perfil-main {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
+.perfil-dashboard[hidden],
+.perfil-overlay[hidden],
+#cargando[hidden],
+#formularioCodigoActual[hidden],
+#pasoCorreoNuevo[hidden],
+#pasoCodigoNuevo[hidden] {
+  display: none !important;
+}
+
+.perfil-main {
+  margin: 0 !important;
+  padding: 28px 34px;
+  max-width: none;
+}
+
+.perfil-card {
+  margin-top: 22px;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(28, 65, 112, 0.04);
+}
+
+.perfil-card h2 {
+  margin: 0 0 8px;
+  color: #173f85;
+  font-size: 20px;
+}
+
+.perfil-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.perfil-avatar {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 17px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.perfil-avatar svg {
+  width: 34px;
+  height: 34px;
+}
+
+.perfil-rol {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.perfil-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 23px;
+}
+
+.perfil-datos > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.perfil-datos span,
+.descripcion,
+.perfil-opcion p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.perfil-datos strong {
+  color: #173f85;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.perfil-opciones {
+  margin-top: 19px;
+}
+
+.perfil-opcion {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 19px 0;
+  border-top: 1px solid #e8edf5;
+}
+
+.perfil-opcion > svg {
+  width: 23px;
+  height: 23px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.perfil-opcion > div {
+  flex: 1;
+}
+
+.perfil-opcion strong {
+  color: #172b4d;
+  font-size: 13px;
+}
+
+.perfil-opcion p {
+  margin: 6px 0 0;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: 0;
+  color: #fff;
+  background: #2563eb;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  border: 1px solid #dbe3ef;
+  color: #475569;
+  background: white;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MODALES */
+
+.perfil-overlay {
+  position: absolute;
+  inset: auto 0 auto 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.58);
+}
+
+.perfil-modal {
+  width: min(100%, 590px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 27px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+}
+
+.perfil-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.perfil-modal-header h2 {
+  margin: 0 0 6px;
+  color: #173f85;
+  font-size: 20px;
+}
+
+.perfil-modal-header p,
+.perfil-modal > div > p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cerrar-modal {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f5f9;
+  cursor: pointer;
+}
+
+.cerrar-modal svg {
+  width: 18px;
+  height: 18px;
+}
+
+.perfil-modal label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.perfil-modal input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  color: #172b4d;
+  font: inherit;
+  font-size: 12px;
+}
+
+.perfil-modal input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.perfil-modal small {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.perfil-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 23px;
+}
+
+.perfil-mensaje {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.perfil-mensaje:empty {
+  display: none;
+}
+
+.boton-paso {
+  margin-top: 15px;
+}
+
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#dashboard:not([hidden]) .perfil-main {
+  animation: entradaSuave 0.45s ease-out both;
+}
+
+@media (max-width: 650px) {
+  .perfil-main {
+    padding: 17px;
+  }
+
+  .perfil-card,
+  .perfil-modal {
+    padding: 20px;
+  }
+
+  .perfil-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-opcion {
+    flex-wrap: wrap;
+  }
+
+  .perfil-opcion button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dashboard:not([hidden]) .perfil-main {
+    animation: none;
+  }
+}
+
+.mensaje-proceso {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+.mensaje-error {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.mensaje-proceso:empty,
+.mensaje-error:empty {
+  display: none;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: #2563eb;
+}
+
+.toggle-password svg {
+  width: 18px;
+  height: 18px;
+}

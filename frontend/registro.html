@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Crear cuenta</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Estilos de registro -->
+    <link rel="stylesheet" href="registro.css" />
+
+    <!-- Lógica del registro -->
+    <script src="registro.js" defer></script>
+  </head>
+
+  <body>
+    <main class="login-page">
+      <!-- PANEL IZQUIERDO -->
+      <section class="login-brand">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <img src="assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          </div>
+
+          <span>SIGECIT</span>
+        </div>
+
+        <div class="brand-content">
+          <div class="brand-badge">
+            <i data-lucide="sparkles"></i>
+            Comienza con SIGECIT
+          </div>
+
+          <h1>
+            Organiza mejor.
+            <span>Trabaja de forma inteligente.</span>
+          </h1>
+
+          <p>
+            Crea tu cuenta y comienza a gestionar clientes, citas y turnos desde
+            una plataforma moderna y eficiente.
+          </p>
+
+          <div class="brand-features">
+            <div class="feature">
+              <i data-lucide="calendar-days"></i>
+              <span>Gestión de citas</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="users"></i>
+              <span>Control de clientes</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="shield-check"></i>
+              <span>Acceso seguro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÍRCULOS ANIMADOS -->
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="brand-footer">
+          © 2026 SIGECIT. Todos los derechos reservados.
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <section class="login-form-section register-page">
+        <div class="login-card">
+          <div class="welcome-badge">
+            <span class="status-dot"></span>
+            Únete a SIGECIT
+          </div>
+
+          <h2>Crear cuenta</h2>
+
+          <p class="form-description">
+            Completa tus datos para comenzar a utilizar nuestro sistema.
+          </p>
+
+          <form id="registroForm">
+            <!-- NOMBRE -->
+            <div class="form-group">
+              <label for="nombre"> Nombre y apellido </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="user-round"></i>
+
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Ejemplo: Pedro López"
+                  autocomplete="name"
+                  minlength="5"
+                  maxlength="30"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- CORREO -->
+            <div class="form-group">
+              <label for="correoRegistro"> Correo electrónico </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="mail"></i>
+
+                <input
+                  type="email"
+                  id="correoRegistro"
+                  name="correo"
+                  placeholder="usuario@ejemplo.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- CONTRASEÑA -->
+            <div class="form-group">
+              <label for="contrasenaRegistro"> Contraseña </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="lock-keyhole"></i>
+
+                <input
+                  type="password"
+                  id="contrasenaRegistro"
+                  name="contrasena"
+                  placeholder="Mínimo 8 caracteres"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="contrasenaRegistro"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- CONFIRMAR CONTRASEÑA -->
+            <div class="form-group">
+              <label for="confirmarContrasena"> Confirmar contraseña </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="shield-check"></i>
+
+                <input
+                  type="password"
+                  id="confirmarContrasena"
+                  name="confirmarContrasena"
+                  placeholder="Repite tu contraseña"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="confirmarContrasena"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- BOTÓN REGISTRO -->
+            <button type="submit" class="btn-login">
+              <span>Crear cuenta</span>
+
+              <i data-lucide="user-plus"></i>
+            </button>
+
+            <p
+              id="mensajeRegistro"
+              class="login-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <!-- VOLVER AL LOGIN -->
+            <div class="register-section">
+              <p>
+                ¿Ya tienes una cuenta?
+
+                <a href="index.html" class="register-link"> Inicia sesión </a>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+          <p class="footer-copyright">SSLleveling Team</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

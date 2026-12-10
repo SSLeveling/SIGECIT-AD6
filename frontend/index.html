@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Iniciar sesión</title>
+
+    <!-- Fuente moderna de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos Lucide -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main class="login-page">
+      <!-- PANEL IZQUIERDO -->
+      <section class="login-brand">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <img src="assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          </div>
+
+          <span>SIGECIT</span>
+        </div>
+
+        <div class="brand-content">
+          <div class="brand-badge">
+            <i data-lucide="sparkles"></i>
+            Gestión inteligente
+          </div>
+
+          <h1>
+            Simplifica tu gestión.
+            <span>Optimiza tu tiempo.</span>
+          </h1>
+
+          <p>
+            Una plataforma moderna para administrar clientes, citas y turnos de
+            manera rápida, segura y eficiente.
+          </p>
+
+          <div class="brand-features">
+            <div class="feature">
+              <i data-lucide="calendar-days"></i>
+              <span>Gestión de citas</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="users"></i>
+              <span>Control de clientes</span>
+            </div>
+
+            <div class="feature">
+              <i data-lucide="shield-check"></i>
+              <span>Acceso seguro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decoración animada -->
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="brand-footer">
+          © 2026 SIGECIT. Todos los derechos reservados.
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <section class="login-form-section">
+        <div class="login-card">
+          <div class="welcome-badge">
+            <span class="status-dot"></span>
+            Bienvenido de nuevo
+          </div>
+
+          <h2>Iniciar sesión</h2>
+
+          <p class="form-description">
+            Ingresa tus credenciales para acceder al panel de administración.
+          </p>
+
+          <form id="loginForm">
+            <!-- CORREO -->
+            <div class="form-group">
+              <label for="correo"> Correo electrónico </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="mail"></i>
+
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  placeholder="usuario@ejemplo.com"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- CONTRASEÑA -->
+            <div class="form-group">
+              <label for="contrasena"> Contraseña </label>
+
+              <div class="input-wrapper">
+                <i data-lucide="lock-keyhole"></i>
+
+                <input
+                  type="password"
+                  id="contrasena"
+                  name="contrasena"
+                  placeholder="Ingresa tu contraseña"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="toggle-password"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- RECUPERAR CONTRASEÑA -->
+            <div class="forgot-password">
+              <a href="recuperar.html" class="forgot-link">
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+
+            <!-- BOTÓN LOGIN -->
+            <button type="submit" class="btn-login">
+              <span>Iniciar sesión</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <!-- ENLACE DE REGISTRO -->
+            <div class="register-section">
+              <p>
+                ¿No tienes una cuenta?
+                <a href="registro.html" class="register-link">
+                  Regístrate aquí
+                </a>
+              </p>
+            </div>
+
+            <p
+              id="mensaje"
+              class="login-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+        <div class="login-footer">
+          <p class="footer-copyright">SSLeveling Team</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

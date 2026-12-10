@@ -1,0 +1,173 @@
+/* =========================================
+   SIGECIT - FORMULARIO DE REGISTRO
+   ========================================= */
+
+.register-page .login-card {
+  max-width: 430px;
+}
+
+.register-page .welcome-badge {
+  margin-bottom: 12px;
+}
+
+.register-page .login-card h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.register-page .form-description {
+  margin-bottom: 20px;
+}
+
+.register-page .form-group {
+  margin-bottom: 14px;
+}
+
+.register-page .form-group label {
+  margin-bottom: 7px;
+}
+
+.register-page .input-wrapper input {
+  height: 48px;
+}
+
+.register-page .btn-login {
+  height: 50px;
+  margin-top: 8px;
+}
+
+.register-page .register-section {
+  margin-top: 10px;
+}
+
+.register-page .login-message {
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+.register-page .login-footer {
+  margin-top: 0;
+}
+
+/* Permitir desplazamiento cuando la ventana
+   sea demasiado pequeña para el formulario */
+
+@media (min-width: 769px) {
+  .login-page:has(.register-page) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .register-page.login-form-section {
+    height: auto;
+    min-height: 100vh;
+    padding: 20px 30px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .register-page.login-form-section {
+    padding: 35px 25px 45px;
+  }
+}
+
+
+/* =========================================
+   REGISTRO COMPACTO PARA ESCRITORIO
+   ========================================= */
+
+@media (min-width: 769px) and (min-height: 580px) {
+
+    .login-page:has(.register-page) {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .login-page:has(.register-page) .login-brand {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .register-page.login-form-section {
+        height: 100vh;
+        min-height: 0;
+        padding: 14px 30px;
+        gap: 8px;
+    }
+
+    .register-page .login-card {
+        max-width: 430px;
+    }
+
+    .register-page .welcome-badge {
+        margin-bottom: 8px;
+        padding: 7px 12px;
+    }
+
+    .register-page .login-card h2 {
+        font-size: 29px;
+        margin-bottom: 5px;
+    }
+
+    .register-page .form-description {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 13px;
+    }
+
+    .register-page .form-group {
+        margin-bottom: 10px;
+    }
+
+    .register-page .form-group label {
+        margin-bottom: 5px;
+        font-size: 12px;
+    }
+
+    .register-page .input-wrapper input {
+        height: 43px;
+    }
+
+    .register-page .btn-login {
+        height: 46px;
+        margin-top: 6px;
+    }
+
+    .register-page .login-message {
+        min-height: 0;
+        margin-top: 8px;
+    }
+
+    .register-page .login-message:empty {
+        display: none;
+    }
+
+    .register-page .register-section {
+        margin-top: 12px;
+    }
+
+    .register-page .login-footer {
+        margin-top: 6px;
+    }
+
+    .register-page .footer-copyright {
+        margin: 0;
+    }
+}
+
+/* Ventanas bajas y celulares: conservar
+   desplazamiento para no cortar el formulario */
+
+@media (max-height: 579px) {
+    .login-page:has(.register-page) {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .register-page.login-form-section {
+        height: auto;
+        min-height: 100vh;
+    }
+}
+

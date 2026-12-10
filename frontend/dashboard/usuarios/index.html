@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIGECIT | Gestión de Usuarios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="usuarios.css" />
+
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <script src="../seguridad-sesion.js"></script>
+    <script src="usuarios.js" defer></script>
+  </head>
+  <body>
+    <div id="cargando" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Cargando usuarios...</p>
+    </div>
+
+    <div id="dashboard" class="dashboard usuarios-dashboard" hidden>
+      <main class="main-content usuarios-main">
+        <header class="topbar">
+          <div>
+            <h1>Gestión de Usuarios</h1>
+            <p>Administra las cuentas y los accesos de SIGECIT.</p>
+          </div>
+          <div class="user-badge">
+            <i data-lucide="users-round"></i>
+            <span>Módulo de Usuarios</span>
+          </div>
+        </header>
+
+        <section class="usuarios-header">
+          <div>
+            <h2>Usuarios registrados</h2>
+            <p>Consulta, registra y administra las cuentas de empleados.</p>
+          </div>
+
+          <button type="button" id="nuevoUsuario" class="btn-primary">
+            <i data-lucide="user-plus"></i>
+            Nuevo empleado
+          </button>
+        </section>
+
+        <section class="usuarios-toolbar">
+          <div class="usuarios-search">
+            <i data-lucide="search"></i>
+            <input
+              id="buscarUsuario"
+              type="search"
+              placeholder="Buscar por nombre o correo..."
+              maxlength="100"
+            />
+          </div>
+
+          <div class="filtros-modulo">
+            <select id="filtrarRol" aria-label="Filtrar por rol">
+              <option value="">Todos los roles</option>
+              <option value="administrador">Administrador</option>
+              <option value="empleado">Empleado</option>
+            </select>
+
+            <select id="filtrarEstado" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Inactivos</option>
+            </select>
+
+            <select id="ordenarUsuarios" aria-label="Ordenar usuarios">
+              <option value="asc">ID: menor a mayor</option>
+              <option value="desc">ID: mayor a menor</option>
+            </select>
+          </div>
+
+          <div class="paginacion-modulo">
+            <span id="infoPaginaUsuarios"></span>
+            <div class="paginacion-controles">
+              <button
+                type="button"
+                id="anteriorUsuarios"
+                aria-label="Página anterior"
+              >
+                &#8249;
+              </button>
+              <span id="paginaUsuarios"></span>
+              <button
+                type="button"
+                id="siguienteUsuarios"
+                aria-label="Página siguiente"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="usuarios-table-card">
+          <div class="table-responsive">
+            <table class="usuarios-table">
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Correo electrónico</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaUsuarios">
+                <tr>
+                  <td colspan="5" class="empty-table">
+                    Cargando información...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p id="mensajeUsuarios" class="usuarios-message" role="status"></p>
+      </main>
+    </div>
+
+    <!-- REGISTRAR / EDITAR -->
+    <div id="modalUsuario" class="usuarios-overlay" hidden>
+      <div
+        class="usuarios-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalUsuario"
+      >
+        <div class="usuarios-modal-header">
+          <div>
+            <h2 id="tituloModalUsuario">Registrar empleado</h2>
+            <p>Completa los datos del usuario.</p>
+          </div>
+          <button
+            type="button"
+            id="cerrarModalUsuario"
+            class="usuarios-close"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioUsuario">
+          <div class="usuarios-form-grid">
+            <div class="campo ancho-completo">
+              <label for="nombreUsuario">Nombre y apellido</label>
+              <input
+                id="nombreUsuario"
+                type="text"
+                maxlength="30"
+                placeholder="Ej. Andrea Morales"
+                required
+              />
+            </div>
+
+            <div class="campo ancho-completo">
+              <label for="correoUsuario">Correo electrónico</label>
+              <input
+                id="correoUsuario"
+                type="email"
+                maxlength="150"
+                placeholder="empleado@ejemplo.com"
+                required
+              />
+            </div>
+
+            <div class="campo ancho-completo" id="campoContrasena">
+              <label for="contrasenaUsuario">Contraseña</label>
+              <input
+                id="contrasenaUsuario"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Contraseña segura"
+              />
+              <small
+                >8 caracteres mínimo, mayúscula, minúscula, número y
+                símbolo.</small
+              >
+            </div>
+          </div>
+
+          <p
+            id="mensajeFormularioUsuario"
+            class="form-message"
+            role="status"
+          ></p>
+
+          <div class="usuarios-modal-actions">
+            <button type="button" id="cancelarUsuario" class="btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" id="guardarUsuario" class="btn-primary">
+              <i data-lucide="save"></i>
+              <span>Guardar empleado</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CAMBIO DE CONTRASEÑA -->
+    <div id="modalContrasena" class="usuarios-overlay" hidden>
+      <div
+        class="usuarios-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloContrasena"
+      >
+        <div class="usuarios-modal-header">
+          <div>
+            <h2 id="tituloContrasena">Cambiar contraseña</h2>
+            <p id="subtituloContrasena">
+              Establece una nueva contraseña para el empleado.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="cerrarContrasena"
+            class="usuarios-close"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioContrasena">
+          <div class="campo">
+            <label for="nuevaContrasena">Nueva contraseña</label>
+            <input
+              type="password"
+              id="nuevaContrasena"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="confirmarContrasena">Confirmar contraseña</label>
+            <input
+              type="password"
+              id="confirmarContrasena"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <p
+            id="mensajeFormularioContrasena"
+            class="form-message"
+            role="status"
+          ></p>
+
+          <div class="usuarios-modal-actions">
+            <button type="button" id="cancelarContrasena" class="btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" id="guardarContrasena" class="btn-primary">
+              Actualizar contraseña
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CONFIRMACIÓN -->
+    <div id="modalConfirmacionUsuario" class="usuarios-overlay" hidden>
+      <div
+        class="usuarios-modal usuarios-confirmacion"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloConfirmacionUsuario"
+      >
+        <div class="confirmacion-icono">
+          <i data-lucide="circle-help"></i>
+        </div>
+
+        <h2 id="tituloConfirmacionUsuario">Confirmar acción</h2>
+        <p id="textoConfirmacionUsuario"></p>
+
+        <div class="usuarios-modal-actions">
+          <button
+            type="button"
+            id="volverConfirmacionUsuario"
+            class="btn-secondary"
+          >
+            Volver
+          </button>
+          <button
+            type="button"
+            id="aceptarConfirmacionUsuario"
+            class="btn-primary"
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

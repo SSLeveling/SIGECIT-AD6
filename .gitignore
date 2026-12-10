@@ -1,0 +1,32 @@
+
+# Dependencias
+node_modules/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Archivos temporales
+*.log
+*.tmp
+*.zip
+*.rar
+
+# Configuración local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Documentación y evidencias originales
+ENTREGA_FINAL/
+evidencias/
+
+# Respaldos de base de datos
+*.dump
+*.backup

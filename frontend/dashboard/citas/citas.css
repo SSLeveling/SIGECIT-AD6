@@ -1,0 +1,1230 @@
+/* ==========================================
+   SIGECIT - GESTIÓN DE CITAS
+========================================== */
+
+:root {
+  --citas-azul: #173f85;
+  --citas-azul-hover: #12336d;
+  --citas-texto: #172b4d;
+  --citas-secundario: #64748b;
+  --citas-borde: #e2e8f0;
+  --citas-fondo: #f5f8fd;
+}
+
+/* ==========================================
+   ESTRUCTURA INTEGRADA
+========================================== */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--citas-fondo);
+}
+
+/* Evitar que la estructura del dashboard
+   reserve espacio para una segunda barra lateral */
+
+.citas-dashboard {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.citas-dashboard[hidden],
+#cargando[hidden],
+#modalCita[hidden] {
+  display: none !important;
+}
+
+.citas-main {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 28px 30px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   TARJETA DE ENCABEZADO - CITAS
+========================================== */
+
+.citas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin: 28px 0 20px;
+  padding: 26px 25px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.citas-header h2 {
+  margin: 0 0 7px;
+  color: #173f85;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.citas-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.citas-header .btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 12px 19px;
+  white-space: nowrap;
+}
+
+.citas-header .btn-primary:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .citas-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .citas-header .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 11px;
+  background: var(--citas-azul);
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--citas-azul-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 17px;
+  border: 1px solid var(--citas-borde);
+  border-radius: 11px;
+  background: white;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.citas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.citas-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: min(100%, 450px);
+  padding: 0 14px;
+  min-height: 46px;
+  border: 1px solid var(--citas-borde);
+  border-radius: 11px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.citas-search:focus-within {
+  border-color: #3b82f6;
+}
+
+.citas-search svg {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.citas-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--citas-texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+.citas-search input::placeholder {
+  color: #94a3b8;
+}
+
+.total-citas {
+  color: var(--citas-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   TABLA DE CITAS
+========================================== */
+
+.citas-table-card {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--citas-borde);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgb(15 23 42 / 3%);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.citas-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.citas-table thead {
+  background: #f0f5fc;
+}
+
+.citas-table th {
+  padding: 16px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.citas-table td {
+  padding: 16px;
+  color: #475569;
+  border-top: 1px solid #edf2f7;
+  vertical-align: middle;
+}
+
+.citas-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.cita-cliente {
+  display: block;
+  color: var(--citas-texto);
+  font-weight: 700;
+}
+
+.cita-id {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.empty-table {
+  padding: 40px 16px !important;
+  text-align: center;
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   ESTADOS DE LAS CITAS
+========================================== */
+
+.estado-cita {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estado-cita.pendiente {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.estado-cita.confirmada {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.estado-cita.en-proceso {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.estado-cita.completada,
+.estado-cita.atendida {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.estado-cita.cancelada {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ==========================================
+   MENSAJES
+========================================== */
+
+.citas-message {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.citas-message:empty,
+.form-message:empty {
+  display: none;
+}
+
+.mensaje-exito {
+  color: #15803d;
+}
+
+.mensaje-error {
+  color: #dc2626;
+}
+
+/* ==========================================
+   MODAL NUEVA CITA
+========================================== */
+
+#modalCita {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 55%);
+  box-sizing: border-box;
+}
+
+#modalCita .modal-card {
+  width: min(100%, 620px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: white;
+  border-radius: 17px;
+  padding: 26px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgb(15 23 42 / 20%);
+}
+
+#modalCita .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+#modalCita .modal-header h2 {
+  margin: 0 0 6px;
+  color: var(--citas-texto);
+  font-size: 21px;
+}
+
+#modalCita .modal-header p {
+  margin: 0;
+  color: var(--citas-secundario);
+  font-size: 13px;
+}
+
+#modalCita .modal-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+}
+
+#modalCita .modal-close:hover {
+  background: #e2e8f0;
+}
+
+/* ==========================================
+   CAMPOS DEL FORMULARIO
+========================================== */
+
+#formularioCita .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+#formularioCita .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+#formularioCita .full-width {
+  grid-column: 1 / -1;
+}
+
+#formularioCita label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#formularioCita input,
+#formularioCita select,
+#formularioCita textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+#formularioCita textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+#formularioCita input:focus,
+#formularioCita select:focus,
+#formularioCita textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+}
+
+#formularioCita .form-message {
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#formularioCita .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 900px) {
+  .citas-main {
+    padding: 24px 36px;
+  }
+
+  .citas-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .citas-main {
+    padding: 16px;
+  }
+
+  .citas-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .citas-search {
+    width: 100%;
+  }
+
+  #modalCita .modal-card {
+    padding: 20px 16px;
+  }
+
+  #formularioCita .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #formularioCita .full-width {
+    grid-column: auto;
+  }
+
+  #formularioCita .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  #formularioCita .modal-actions button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   ACCIONES DE CITAS
+===================================== */
+
+.btn-detalles-cita {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-detalles-cita:hover {
+  background: #dbeafe;
+}
+
+.btn-detalles-cita svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* =====================================
+   MODAL DETALLES DE CITA - SIGECIT
+===================================== */
+
+#modalDetallesCita {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.58);
+  box-sizing: border-box;
+}
+
+#modalDetallesCita[hidden] {
+  display: none !important;
+}
+
+#modalDetallesCita .modal-card {
+  width: min(100%, 620px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 17px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+#modalDetallesCita .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+#modalDetallesCita .modal-header h2 {
+  margin: 0 0 6px;
+  color: #173f85;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+#modalDetallesCita .modal-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+#modalDetallesCita .modal-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+}
+
+#modalDetallesCita .modal-close:hover {
+  background: #e2e8f0;
+}
+
+.detalles-cita-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.detalle-campo {
+  min-width: 0;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.detalle-campo > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detalle-campo strong {
+  color: #172b4d;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.detalle-campo p {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detalle-ancho {
+  grid-column: 1 / -1;
+}
+
+.detalles-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  #modalDetallesCita .modal-card {
+    padding: 20px 16px;
+  }
+
+  .detalles-cita-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-ancho {
+    grid-column: auto;
+  }
+
+  .detalles-acciones .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ACCIONES DE CITAS */
+
+.btn-accion-cita {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  margin-left: 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-accion-cita svg {
+  width: 17px;
+  height: 17px;
+}
+
+.btn-accion-cita.editar {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.btn-accion-cita.editar:hover {
+  background: #dbeafe;
+}
+
+.btn-accion-cita.cancelar {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.btn-accion-cita.cancelar:hover {
+  background: #fee2e2;
+}
+
+/* CAMPOS BLOQUEADOS DURANTE LA EDICIÓN */
+
+#formularioCita select:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* CITA ATRASADA: ESTADO VISUAL */
+
+.estado-cita.atrasada {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ANIMACIÓN SUAVE DE ENTRADA - CITAS */
+
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#dashboard:not([hidden]) .main-content {
+  animation: entradaSuave 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dashboard:not([hidden]) .main-content {
+    animation: none;
+  }
+}
+
+/* FILTROS Y ORDENAMIENTO */
+
+.filtros-modulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtros-modulo select {
+  min-height: 44px;
+  padding: 0 35px 0 13px;
+  border: 1px solid #dbe3ef;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #334155;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.filtros-modulo select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+@media (max-width: 900px) {
+  .filtros-modulo {
+    width: 100%;
+  }
+
+  .filtros-modulo select {
+    flex: 1;
+    min-width: 160px;
+  }
+}
+
+/* EL DESPLAZAMIENTO VERTICAL LO CONTROLA EL DASHBOARD */
+
+html,
+body {
+  height: auto;
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+.dashboard,
+.main-content {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+/* ALTURA REAL DEL CONTENIDO INTEGRADO */
+
+html,
+body {
+  min-height: 0;
+  height: auto;
+}
+
+#dashboard:not([hidden]) {
+  min-height: 0;
+  height: auto;
+}
+
+#dashboard:not([hidden]) .main-content {
+  min-height: 0;
+  height: auto;
+}
+
+/* CENTRAR MODALES EN LA PARTE VISIBLE DEL DASHBOARD */
+
+.modal-overlay,
+.turnos-overlay {
+  position: absolute !important;
+  inset: auto 0 auto 0;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay[hidden],
+.turnos-overlay[hidden] {
+  display: none !important;
+}
+
+/* FILTROS HORIZONTALES */
+
+.filtros-modulo {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: 100%;
+}
+
+.filtros-modulo select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dbe3ef;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #334155;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clientes-toolbar,
+.citas-toolbar,
+.turnos-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .filtros-modulo {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   BUSCADOR Y FILTROS - DISTRIBUCIÓN
+========================================= */
+
+.clientes-toolbar,
+.citas-toolbar,
+.turnos-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* BUSCADOR MÁS AMPLIO */
+
+.search-box,
+.citas-search,
+.turnos-search {
+  flex: 1 1 350px;
+  width: auto;
+  max-width: none;
+  min-width: 250px;
+}
+
+.search-box input,
+.citas-search input,
+.turnos-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FILTROS UNO AL LADO DEL OTRO */
+
+.filtros-modulo {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 10px;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* CONTADOR DE REGISTROS */
+
+.total-clientes,
+#totalCitas,
+#totalTurnos {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 900px) {
+  .search-box,
+  .citas-search,
+  .turnos-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .filtros-modulo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+/* BUSCADOR Y FILTROS ALINEADOS */
+
+.clientes-toolbar,
+.citas-toolbar,
+.turnos-toolbar {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.search-box,
+.citas-search,
+.turnos-search {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.filtros-modulo {
+  display: grid !important;
+  grid-template-columns: 152px 152px;
+  gap: 10px;
+  width: auto;
+  margin: 0;
+}
+
+.filtros-modulo select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+
+.total-clientes,
+#totalCitas,
+#totalTurnos {
+  margin: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .clientes-toolbar,
+  .citas-toolbar,
+  .turnos-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros-modulo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .total-clientes,
+  #totalCitas,
+  #totalTurnos {
+    text-align: right;
+  }
+}
+
+/* PAGINACIÓN DE TABLAS */
+
+.paginacion-modulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 12px 4px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paginacion-controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paginacion-controles button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  background: white;
+  color: #2563eb;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.paginacion-controles button:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.paginacion-controles button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .paginacion-modulo {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   SIGECIT - BUSCADOR, FILTROS Y PAGINACIÓN
+========================================= */
+
+.clientes-toolbar,
+.citas-toolbar,
+.turnos-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+/* BUSCADOR */
+
+.search-box,
+.citas-search,
+.turnos-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 46px;
+  padding: 0 14px;
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.search-box input,
+.citas-search input,
+.turnos-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #172b4d;
+}
+
+/* FILTROS INDEPENDIENTES DEL BUSCADOR */
+
+.filtros-modulo {
+  display: grid;
+  grid-template-columns: 152px 152px;
+  gap: 10px;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.filtros-modulo select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  margin: 0;
+  border: 1px solid #dbe3ef;
+  border-radius: 11px;
+  background: white;
+  color: #334155;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtros-modulo select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* PAGINACIÓN SUPERIOR */
+
+.paginacion-modulo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paginacion-controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paginacion-controles button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  background: white;
+  color: #2563eb;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.paginacion-controles button:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.paginacion-controles button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .clientes-toolbar,
+  .citas-toolbar,
+  .turnos-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros-modulo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .paginacion-modulo {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}

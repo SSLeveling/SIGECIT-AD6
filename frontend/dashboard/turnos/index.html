@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Gestión de Turnos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="../dashboard.css" />
+    <link rel="stylesheet" href="turnos.css" />
+    <script src="../seguridad-sesion.js"></script>
+    <script src="turnos.js" defer></script>
+  </head>
+
+  <body>
+    <div class="loading-screen" id="cargando">
+      <div class="spinner"></div>
+      <p>Cargando turnos...</p>
+    </div>
+
+    <div class="dashboard turnos-dashboard" id="dashboard" hidden>
+      <main class="main-content turnos-main">
+        <header class="topbar">
+          <div>
+            <h1>Gestión de Turnos</h1>
+            <p>Organiza y controla la atención de tus clientes.</p>
+          </div>
+
+          <div class="user-badge">
+            <i data-lucide="list-ordered"></i>
+            <span>Módulo de Turnos</span>
+          </div>
+        </header>
+
+        <section class="turnos-header">
+          <div>
+            <h2>Turnos registrados</h2>
+            <p>Genera turnos, inicia la atención y registra su finalización.</p>
+          </div>
+
+          <button class="btn-primary" type="button" id="nuevoTurno">
+            <i data-lucide="plus"></i>
+            <span>Nuevo turno</span>
+          </button>
+        </section>
+
+        <section class="turnos-toolbar">
+          <div class="turnos-search">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              id="buscarTurno"
+              placeholder="Buscar número, cliente, responsable o fecha..."
+              maxlength="100"
+            />
+          </div>
+
+          <div class="filtros-modulo">
+            <select id="filtrarEstadoTurno">
+              <option value="">Todos los estados</option>
+              <option value="esperando">Esperando</option>
+              <option value="en_atencion">En atención</option>
+              <option value="atendido">Atendido</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+
+            <select id="ordenarTurnos">
+              <option value="asc">ID: menor a mayor</option>
+              <option value="desc">ID: mayor a menor</option>
+            </select>
+          </div>
+
+          <div class="paginacion-modulo">
+            <span id="infoPaginaTurnos"></span>
+
+            <div class="paginacion-controles">
+              <button
+                type="button"
+                id="anteriorTurnos"
+                aria-label="Página anterior"
+              >
+                &#8249;
+              </button>
+
+              <span id="paginaTurnos"></span>
+
+              <button
+                type="button"
+                id="siguienteTurnos"
+                aria-label="Página siguiente"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="turnos-table-card">
+          <div class="table-responsive">
+            <table class="turnos-table">
+              <thead>
+                <tr>
+                  <th>Número</th>
+                  <th>Cliente</th>
+                  <th>Responsable</th>
+                  <th>Fecha</th>
+                  <th>Hora cita</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaTurnos">
+                <tr>
+                  <td colspan="7" class="empty-table">Cargando turnos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p
+          id="mensajeTurnos"
+          class="turnos-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </main>
+    </div>
+
+    <!-- NUEVO TURNO -->
+    <div id="modalNuevoTurno" class="turnos-overlay" hidden>
+      <div
+        class="turnos-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloNuevoTurno"
+      >
+        <div class="turnos-modal-header">
+          <div>
+            <h2 id="tituloNuevoTurno">Generar turno</h2>
+            <p>Selecciona una cita registrada sin turno asignado.</p>
+          </div>
+          <button
+            type="button"
+            class="turnos-close"
+            id="cerrarNuevoTurno"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="formularioTurno">
+          <label for="citaTurno">Cita disponible</label>
+
+          <select id="citaTurno" required>
+            <option value="">Selecciona una cita</option>
+          </select>
+
+          <p class="turnos-help">
+            El número del turno se asignará automáticamente según la fecha.
+          </p>
+
+          <p
+            id="mensajeFormularioTurno"
+            class="turnos-message"
+            role="status"
+          ></p>
+
+          <div class="turnos-modal-actions">
+            <button type="button" class="btn-secondary" id="cancelarNuevoTurno">
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary" id="guardarTurno">
+              <i data-lucide="save"></i>
+              Generar turno
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DETALLES -->
+    <div id="modalDetallesTurno" class="turnos-overlay" hidden>
+      <div
+        class="turnos-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloDetallesTurno"
+      >
+        <div class="turnos-modal-header">
+          <div>
+            <h2 id="tituloDetallesTurno">Detalles del turno</h2>
+            <p>Información de la atención registrada.</p>
+          </div>
+          <button
+            type="button"
+            class="turnos-close"
+            id="cerrarDetallesX"
+            aria-label="Cerrar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="turnos-details">
+          <div><span>Número</span><strong id="detalleNumero">—</strong></div>
+          <div><span>Estado</span><strong id="detalleEstado">—</strong></div>
+          <div><span>Cita</span><strong id="detalleCita">—</strong></div>
+          <div><span>Cliente</span><strong id="detalleCliente">—</strong></div>
+          <div>
+            <span>Responsable</span><strong id="detalleResponsable">—</strong>
+          </div>
+          <div><span>Fecha</span><strong id="detalleFecha">—</strong></div>
+          <div>
+            <span>Hora de cita</span><strong id="detalleHora">—</strong>
+          </div>
+          <div>
+            <span>Estado de cita</span><strong id="detalleEstadoCita">—</strong>
+          </div>
+          <div>
+            <span>Inicio real</span><strong id="detalleInicio">—</strong>
+          </div>
+          <div><span>Fin real</span><strong id="detalleFin">—</strong></div>
+        </div>
+
+        <div class="turnos-modal-actions">
+          <button type="button" class="btn-primary" id="cerrarDetallesTurno">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRMACIÓN DE ACCIONES -->
+    <div id="modalConfirmacionTurno" class="turnos-overlay" hidden>
+      <div
+        class="turnos-modal turnos-confirmacion"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloConfirmacionTurno"
+      >
+        <div class="turnos-confirmacion-icono">
+          <i data-lucide="circle-help"></i>
+        </div>
+
+        <h2 id="tituloConfirmacionTurno">Confirmar acción</h2>
+
+        <p id="textoConfirmacionTurno">¿Deseas continuar con esta operación?</p>
+
+        <div class="turnos-modal-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            id="volverConfirmacionTurno"
+          >
+            Volver
+          </button>
+
+          <button
+            type="button"
+            class="btn-primary"
+            id="aceptarConfirmacionTurno"
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SIGECIT | Panel de control</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos Lucide -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="seguridad-sesion.js"></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+
+  <!-- NOTIFICACIONES GLOBALES DE SIGECIT -->
+  <div
+    id="contenedorNotificaciones"
+    class="contenedor-notificaciones"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <body>
+    <!-- Contenido oculto hasta verificar la sesión -->
+    <div class="dashboard" id="dashboard" hidden>
+      <!-- MENÚ LATERAL -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img src="../assets/SIGECIT_logo.png" alt="Logo SIGECIT" />
+          <div>
+            <h2>SIGECIT</h2>
+            <span>Gestión de citas</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Menú principal">
+          <a href="#inicio" class="menu-item active">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Inicio</span>
+          </a>
+
+          <a href="#clientes" class="menu-item">
+            <i data-lucide="users"></i>
+            <span>Clientes</span>
+          </a>
+
+          <a href="#citas" class="menu-item">
+            <i data-lucide="calendar-days"></i>
+            <span>Citas</span>
+          </a>
+
+          <a href="#turnos" class="menu-item">
+            <i data-lucide="clock-3"></i>
+            <span>Turnos</span>
+          </a>
+
+          <!-- SOLO ADMINISTRADOR -->
+          <a
+            href="#usuarios"
+            id="menuUsuarios"
+            class="menu-item solo-admin"
+            hidden
+          >
+            <i data-lucide="user-cog"></i>
+            <span>Usuarios</span>
+          </a>
+
+          <a href="#reportes" class="menu-item solo-admin" hidden>
+            <i data-lucide="chart-column"></i>
+            <span>Reportes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div
+            class="sidebar-user"
+            id="abrirMiPerfil"
+            role="button"
+            tabindex="0"
+            aria-label="Abrir mi perfil"
+          >
+            <i data-lucide="circle-user-round"></i>
+
+            <div>
+              <strong id="nombreSidebar">Usuario</strong>
+              <span id="rolSidebar">Cargando...</span>
+            </div>
+          </div>
+
+          <button type="button" id="cerrarSesion" class="logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Panel de control</h1>
+            <p>Bienvenido al sistema SIGECIT</p>
+          </div>
+
+          <div class="user-badge">
+            <i data-lucide="shield-check"></i>
+            <span id="rolHeader">Usuario</span>
+          </div>
+        </header>
+        <div id="vistaInicio">
+          <section class="welcome-card">
+            <div>
+              <span class="welcome-label"> SISTEMA DE GESTIÓN </span>
+
+              <h2>
+                ¡Bienvenido,
+                <span id="nombreBienvenida">Usuario</span>!
+              </h2>
+
+              <p id="mensajeBienvenida">
+                Gestiona tus actividades desde un solo lugar.
+              </p>
+            </div>
+
+            <div class="welcome-icon">
+              <i data-lucide="calendar-check-2"></i>
+            </div>
+          </section>
+
+          <!-- TARJETAS RESUMEN -->
+          <section class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <i data-lucide="users"></i>
+              </div>
+
+              <h3>Clientes</h3>
+              <strong id="totalClientesInicio">—</strong>
+              <p>Total de clientes registrados</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon purple">
+                <i data-lucide="calendar-days"></i>
+              </div>
+
+              <h3>Citas</h3>
+              <strong id="totalCitasInicio">—</strong>
+              <p>Total de citas registradas</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon orange">
+                <i data-lucide="clock-3"></i>
+              </div>
+
+              <h3>Turnos pendientes</h3>
+              <strong id="totalPendientesInicio">—</strong>
+              <p>Turnos en espera</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon green">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+
+              <h3>Atendidos</h3>
+              <strong id="totalAtendidosInicio">—</strong>
+              <p>Turnos atendidos</p>
+            </article>
+          </section>
+
+          <!-- CONTENIDO INFERIOR -->
+          <section class="content-grid">
+            <div class="content-card">
+              <div class="card-heading">
+                <h3>Actividad reciente</h3>
+                <i data-lucide="activity"></i>
+              </div>
+
+              <div id="actividadReciente" class="actividad-lista">
+                <div class="empty-state">
+                  <i data-lucide="loader-circle"></i>
+                  <h4>Consultando actividad...</h4>
+                </div>
+              </div>
+
+              <div class="actividad-paginacion" id="paginacionActividad">
+                <span class="actividad-resumen" id="infoActividad">
+                  Mostrando 1–5 de 10
+                </span>
+
+                <div class="actividad-controles">
+                  <button
+                    type="button"
+                    id="anteriorActividad"
+                    class="btn-paginacion"
+                    aria-label="Página anterior"
+                  >
+                    <i data-lucide="chevron-left"></i>
+                  </button>
+
+                  <span class="actividad-pagina" id="paginaActividad"
+                    >Página 1 de 2</span
+                  >
+
+                  <button
+                    type="button"
+                    id="siguienteActividad"
+                    class="btn-paginacion"
+                    aria-label="Página siguiente"
+                  >
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div class="card-heading">
+                <h3>Accesos rápidos</h3>
+                <i data-lucide="zap"></i>
+              </div>
+
+              <div class="quick-actions">
+                <button
+                  type="button"
+                  class="quick-item"
+                  data-destino="#clientes"
+                  data-accion="nuevo-cliente"
+                >
+                  <i data-lucide="user-plus"></i>
+                  <span>Registrar clientes</span>
+                  <i data-lucide="arrow-right" class="quick-arrow"></i>
+                </button>
+
+                <button type="button" class="quick-item" data-destino="#citas">
+                  <i data-lucide="calendar-plus"></i>
+                  <span>Gestionar citas</span>
+                  <i data-lucide="arrow-right" class="quick-arrow"></i>
+                </button>
+
+                <button type="button" class="quick-item" data-destino="#turnos">
+                  <i data-lucide="list-checks"></i>
+                  <span>Gestionar turnos</span>
+                  <i data-lucide="arrow-right" class="quick-arrow"></i>
+                </button>
+
+                <button
+                  type="button"
+                  class="quick-item solo-admin"
+                  data-destino="#usuarios"
+                  hidden
+                >
+                  <i data-lucide="user-cog"></i>
+                  <span>Gestionar usuarios</span>
+                  <i data-lucide="arrow-right" class="quick-arrow"></i>
+                </button>
+
+                <button type="button" class="quick-item" data-destino="#perfil">
+                  <i data-lucide="circle-user-round"></i>
+                  <span>Mi perfil</span>
+                  <i data-lucide="arrow-right" class="quick-arrow"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <footer class="dashboard-footer">
+            © 2026 SIGECIT · SSLeveling Team
+          </footer>
+        </div>
+        <div id="vistaClientes" hidden>
+          <iframe
+            id="marcoClientes"
+            title="Gestión de Clientes"
+            data-src="clientes/index.html"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div id="vistaCitas" hidden>
+          <iframe
+            id="marcoCitas"
+            title="Gestión de Citas"
+            data-src="citas/index.html"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div id="vistaTurnos" hidden>
+          <iframe
+            id="marcoTurnos"
+            title="Gestión de Turnos"
+            data-src="turnos/index.html"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <!-- MI PERFIL -->
+        <section id="vistaPerfil" hidden>
+          <iframe
+            id="marcoPerfil"
+            title="Mi perfil"
+            data-src="perfil/index.html"
+            scrolling="no"
+          ></iframe>
+        </section>
+
+        <!-- MÓDULO DE USUARIOS -->
+        <section id="vistaUsuarios" hidden>
+          <iframe
+            id="marcoUsuarios"
+            title="Gestión de Usuarios"
+            data-src="usuarios/index.html"
+            scrolling="no"
+          ></iframe>
+        </section>
+
+        <!-- MÓDULO DE REPORTES -->
+        <section id="vistaReportes" hidden>
+          <iframe
+            id="marcoReportes"
+            title="Gestión de Reportes"
+            data-src="reportes/index.html"
+            scrolling="no"
+          ></iframe>
+        </section>
+      </main>
+    </div>
+
+    <!-- Pantalla mientras se comprueba la sesión -->
+    <div id="cargando" class="loading-screen" aria-label="Cargando panel">
+      <div class="spinner"></div>
+      <p>Cargando dashboard...</p>
+    </div>
+  </body>
+</html>
