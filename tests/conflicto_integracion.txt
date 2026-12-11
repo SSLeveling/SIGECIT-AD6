@@ -1,2 +1,2 @@
-﻿Estado de revision: tecnica completada
-
+Revision tecnica: completada
+Revision funcional: completada
