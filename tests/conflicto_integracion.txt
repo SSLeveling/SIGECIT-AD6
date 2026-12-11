@@ -1,1 +1,2 @@
-﻿Estado de revision: pendiente
+Revision tecnica: completada
+Revision funcional: completada
