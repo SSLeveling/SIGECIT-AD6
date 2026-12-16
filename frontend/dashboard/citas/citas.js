@@ -302,7 +302,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       botonEditar.innerHTML = '<i data-lucide="pencil"></i>';
 
       botonEditar.addEventListener("click", () => {
-        abrirEditarCita(cita);
+        abrirEditarCita(cita).catch((error) => {
+          console.error("Error al editar la cita:", error);
+          alert("No fue posible abrir la edición de la cita.");
+        });
       });
 
       const botonCancelarCita = document.createElement("button");
@@ -313,7 +316,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       botonCancelarCita.innerHTML = '<i data-lucide="ban"></i>';
 
       botonCancelarCita.addEventListener("click", () => {
-        confirmarCancelacionCita(cita);
+        confirmarCancelacionCita(cita).catch((error) => {
+          console.error("Error al cancelar la cita:", error);
+          alert("No fue posible completar la cancelación de la cita.");
+        });
       });
 
       celdaAcciones.appendChild(botonDetalles);
@@ -755,7 +761,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function confirmarCancelacionCita(cita) {
     const confirmado = window.confirm(
       `¿Deseas cancelar la cita #${cita.id_cita}?\n\n` +
-        "La cita permanecerá registrada con estado cancelada.",
+      "La cita permanecerá registrada con estado cancelada.",
     );
 
     if (!confirmado) return;
@@ -899,8 +905,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const altura = Math.ceil(
         contenido.getBoundingClientRect().bottom -
-          document.documentElement.getBoundingClientRect().top +
-          16,
+        document.documentElement.getBoundingClientRect().top +
+        16,
       );
 
       if (altura === ultimaAltura || altura < 100) return;
