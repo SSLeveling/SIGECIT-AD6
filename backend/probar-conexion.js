@@ -39,4 +39,7 @@ async function probarConexion() {
   }
 }
 
-probarConexion();
+probarConexion().catch(() => {
+  console.error("Error inesperado durante la prueba de conexión.");
+  process.exitCode = 1;
+});
