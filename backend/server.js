@@ -106,4 +106,7 @@ async function iniciarServidor() {
   }
 }
 
-iniciarServidor();
+iniciarServidor().catch((error) => {
+  console.error("Error inesperado al iniciar el servidor:", error.message);
+  process.exitCode = 1;
+});
